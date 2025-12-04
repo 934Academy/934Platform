@@ -1,0 +1,15 @@
+{
+  "title": "Learning to Cook at Home",
+  "text_preview": "Learning how to cook is a truly (1) ____ skill that can benefit you throughout your life...",
+  "reading_text": "<h2>Learning to Cook at Home</h2><p>Learning how to cook is a truly **(1)** ____ skill that can benefit you throughout your life. It’s a rewarding hobby that allows you to **(2)** ____ money and eat healthier food. Many people are initially **(3)** ____ off by the complexity of some recipes, believing that cooking requires a great **(4)** ____ of effort. However, with the abundance of simple recipes and video tutorials available online, mastering the **(5)** ____ is easier than ever. The key to **(6)** ____ a confident home cook is to start with basic dishes and gradually **(7)** ____ up to more complex meals. Even making small changes, **(8)** ____ as preparing your own lunch instead of buying a ready-made sandwich, can make a huge difference.</p>",
+  "questions": [
+    { "id": "r4_q1", "text": "Learning how to cook is a truly (1) ____ skill...", "options": ["useful", "advantageous", "profitable", "worthwhile"], "answer": 3, "explanation": "'Worthwhile' (que vale la pena) se usa para describir actividades que son útiles y satisfactorias."},
+    { "id": "r4_q2", "text": "It’s a rewarding hobby that allows you to (2) ____ money...", "options": ["spare", "save", "deposit", "keep"], "answer": 1, "explanation": "'Save money' (ahorrar dinero) es la colocación estándar."},
+    { "id": "r4_q3", "text": "Many people are initially (3) ____ off by the complexity of some recipes...", "options": ["moved", "put", "taken", "scared"], "answer": 1, "explanation": "'Put off' (desanimar) es el *phrasal verb* correcto, junto con la preposición 'by'."},
+    { "id": "r4_q4", "text": "cooking requires a great (4) ____ of effort.", "options": ["amount", "deal", "number", "quantity"], "answer": 1, "explanation": "'A great deal of' (una gran cantidad de) es la colocación fija. 'Amount' es posible, pero 'deal' es más natural con 'effort'."},
+    { "id": "r4_q5", "text": "...mastering the (5) ____ is easier than ever.", "options": ["basics", "foundations", "essentials", "grounds"], "answer": 0, "explanation": "'The basics' (los fundamentos o lo básico) es la opción más idiomática para referirse al aprendizaje inicial de una habilidad."},
+    { "id": "r4_q6", "text": "The key to (6) ____ a confident home cook is to start with basic dishes...", "options": ["developing", "becoming", "growing", "reaching"], "answer": 1, "explanation": "'Becoming' (llegar a ser) es el verbo más apropiado para describir la transición a ser un cocinero confiado."},
+    { "id": "r4_q7", "text": "...and gradually (7) ____ up to more complex meals.", "options": ["build", "move", "work", "go"], "answer": 2, "explanation": "'Work up to' (ascender o avanzar gradualmente hacia) es el *phrasal verb* correcto."},
+    { "id": "r4_q8", "text": "Even making small changes, (8) ____ as preparing your own lunch...", "options": ["like", "such", "for", "even"], "answer": 1, "explanation": "'Such as' (tal como/como por ejemplo) se usa para introducir ejemplos."}
+  ]
+}

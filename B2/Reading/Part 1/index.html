@@ -3,210 +3,189 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Reading Part 1 – Multiple Choice Cloze</title>
+<title>Cambridge B2 First - Reading Part 1 Selector</title>
 
-<style>
+<link rel="stylesheet" href="css/style.css"> 
 
-  body { 
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 20px;
-  display: flex;
-  flex-direction: column; 
-  align-items: center; 
-  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
-  min-height: 100vh; /* en vez de height */
-  color: #fff;
-}
+<script src="js/exercises.js"></script>
 
-  .card { 
-  background:rgba(255,255,255,0.08); 
-  padding:48px 40px; 
-  border-radius:16px; 
-  box-shadow:0 8px 32px rgba(0,0,0,0.18); 
-  text-align:center;
-  color: #fff;
-  min-width: 340px;
-  margin-bottom: 24px;
-  }
-  .image { 
-  background:rgba(255,255,255,0.08); 
-  padding:48px 40px; 
-  border-radius:16px; 
-  box-shadow:0 8px 32px rgba(0,0,0,0.18); 
-  text-align:center;
-  color: #fff;
-  min-width: 340px;
-  }
-  input { 
-  display:block; 
-  margin:14px auto; 
-  padding:10px; 
-  width:90%; 
-  border-radius:6px; 
-  border:none; 
-  background:rgba(255,255,255,0.18); 
-  color:#fff;
-  font-size:16px;
-  outline:none;
-  }
-  input::placeholder {
-  color: #ffeaea;
-  opacity: 0.8;
-  }
-  button { 
-  padding:10px 18px; 
-  background:#fff; 
-  color:#d32f2f; 
-  border:none; 
-  border-radius:8px; 
-  cursor:pointer; 
-  font-weight:bold;
-  font-size:16px;
-  margin-top:10px;
-  transition: background 0.2s, color 0.2s;
-  }
-  button:hover {
-  background: #d32f2f;
-  color: #fff;
-  border: 1px solid #fff;
-  }
-  #msg {
-  color: #fff;
-  background:rgba(211,47,47,0.7);
-  border-radius:6px;
-  padding:6px 0;
-  margin-top:10px;
-  font-weight:bold;
-  }
-  h1, ul, li, a {
-  color: #fff; /* Letras en blanco para títulos, listas y enlaces */
-  }
-  .option { 
-  display: block; 
-  margin: 8px 0; 
-  padding: 12px; 
-  border-radius: 6px; 
-  border: 1px solid #fff; 
-  cursor: pointer; 
-  text-align: center; 
-  transition: background 0.2s, color 0.2s;
-}
-
-.option:hover { 
-  background: rgba(255,255,255,0.2); 
-}
-
-.option.selected { 
-  background: #fff; 
-  color: #d32f2f; 
-  font-weight: bold; 
-}
-
-</style>
 </head>
 <body>
-  <div class="card">
-  <h1><b>Reading Part 1 – Multiple Choice Cloze</b></h1>
-  <div class="reading-text">
-    <b>Read the text and choose the correct answer (A, B, C or D).</b>
+
+<div id="mainArea">
   </div>
-<div class="reading-text"></div>
-    <h2>A holiday to remember</h2>
-
-    When my parents suggested going on a camping trip, I wasn’t very (1) ____ on the idea. I imagined spending a week in the middle of nowhere, without internet or hot showers. But when we arrived at the campsite, I quickly (2) ____ my mind.
-
-    The place was beautiful: tall trees, a clear river, and a small shop that sold everything we could possibly (3) ____. On the first evening, we sat around a fire, cooking sausages and telling stories. I realised it was actually quite (4) ____ to be away from technology for a while.
-
-    The next day, we decided to explore the nearby forest. It was amazing to see so many different birds and (5) ____ insects in their natural habitat. We also went swimming in the river, which was surprisingly (6) ____ despite the early morning chill.
-
-    During the evenings, we played board games and sang songs together, which made the experience even more (7) ____. On the last day, I felt sad to leave because the trip had been unexpectedly (8) ____ and had created memories we would always treasure.<br>
-  <button id="startBtn" class="btn-primary">Start</button>
-</div>
-  
-  <div id="quizArea"></div>
 
 <script>
-let questions = [];
-let current = 1;
+// La DATA (ALL_EXERCISES) se importa automáticamente desde js/exercises.js
+// ====================================================================
+// 2. LOGIC (CÓDIGO UNIFICADO)
+// ====================================================================
+
+let currentExercise = null;
+let currentQuestionIndex = 0;
 let answers = {};
+const mainArea = document.getElementById('mainArea');
 
-document.getElementById('startBtn').addEventListener('click', loadQuestions);
-
-async function loadQuestions() {
-  try {
-    const res = await fetch('reading_part1.json');
-    const data = await res.json();
-    questions = data.questions;
-    current = 0;
-    answers = {};
-    renderQuestion();
-  } catch (e) {
-    alert("No se pudo cargar el archivo reading_part1.json");
-  }
+// Asegúrate de que ALL_EXERCISES existe antes de continuar
+if (typeof ALL_EXERCISES === 'undefined' || ALL_EXERCISES.length === 0) {
+    mainArea.innerHTML = '<div class="card"><h1>Error de Carga</h1><p>No se pudieron cargar los ejercicios. Verifica que "js/exercises.js" exista y contenga la lista ALL_EXERCISES.</p></div>';
+} else {
+    document.addEventListener('DOMContentLoaded', renderSelector);
 }
 
-function renderQuestion() {
-  const q = questions[current];
-  const quizArea = document.getElementById('quizArea');
-  quizArea.innerHTML = `
+
+function renderSelector() {
+  mainArea.innerHTML = `
     <div class="card">
-      <h2>Question ${current+1} / ${questions.length}</h2>
-      <p>${q.text}</p>
-      <div id="opts"></div>
-      <div style="margin-top:12px">
-        <button id="prevBtn">Previous</button>
-        <button id="nextBtn" class="btn-primary">Next</button>
-        <button id="finishBtn">Finish</button>
+      <h1>Cambridge B2 First (FCE)</h1>
+      <h2>Reading and Use of English - Part 1 Selector</h2>
+      <p>Choose the Multiple-Choice Cloze exercise you want to practice. (Total: ${ALL_EXERCISES.length} tests)</p>
+      <div class="exercise-selector">
+        ${ALL_EXERCISES.map((ex, index) => `
+          <div class="exercise-card" onclick="startQuiz(${index})">
+            <h3>${ex.title}</h3>
+            <p>Type: Multiple Choice Cloze (8 questions)</p>
+            <p><em>Preview: ${ex.text_preview.substring(0, 100)}...</em></p>
+          </div>
+        `).join('')}
       </div>
-      <div id="feedback"></div>
     </div>
   `;
+}
+
+function startQuiz(index) {
+  currentExercise = ALL_EXERCISES[index];
+  currentQuestionIndex = 0;
+  answers = {};
+  renderQuestion();
+}
+
+// ====================================================================
+// FUNCIÓN CORREGIDA PARA RESALTAR EL HUECO
+// ====================================================================
+function renderQuestion() {
+  const q = currentExercise.questions[currentQuestionIndex];
+  
+  // 1. Definir el patrón exacto del hueco a buscar (ej: (4) ____)
+  const blankMarker = `(${currentQuestionIndex + 1}) ____`; 
+  
+  // 2. Definir el HTML para resaltar ese hueco
+  const highlightedBlank = `<span style="color: #4db5ff; font-weight: bold; ;">${blankMarker}</span>`;
+  
+  // 3. Obtener el texto completo, quitar el <h2> y el <p> y aplicar el resaltado
+  // Se extrae solo el contenido de los tags HTML que están en reading_text
+  let fullTextContent = currentExercise.reading_text.replace(/<(\/)?(h2|p)>/g, '');
+  
+  // 4. Aplicar el resaltado SÓLO al hueco actual
+  const textWithHighlight = fullTextContent.replace(blankMarker, highlightedBlank);
+
+  // 5. Reconstruir el HTML para la visualización (agregando el título y los párrafos de nuevo)
+  const textHtml = `
+    <h2>${currentExercise.title}</h2>
+    <p style="text-align: left; opacity: 0.9;">${textWithHighlight}</p>
+  `;
+  
+  mainArea.innerHTML = `
+    <div class="card">
+      <h1>Reading and Use of English - Part 1</h1>
+      <h2>Question ${currentQuestionIndex + 1} / ${currentExercise.questions.length}</h2>
+      
+      <div class="reading-context" style="text-align: left; margin-bottom: 20px; padding: 15px; border: 1px solid rgba(255,255,255,0.3); border-radius: 8px;">
+        ${textHtml}
+      </div>
+
+      <p style="font-weight: bold; color: #fff;">Choose the best word for gap ${currentQuestionIndex + 1}:</p>
+      
+      <div id="opts"></div>
+      <div style="margin-top:20px">
+        <button id="backToSelector" class="back-button">Back to Selector</button>
+        <button id="prevBtn" ${currentQuestionIndex === 0 ? 'disabled' : ''}>Previous</button>
+        <button id="nextBtn" class="btn-primary">${currentQuestionIndex === currentExercise.questions.length - 1 ? 'Finish' : 'Next'}</button>
+      </div>
+    </div>
+  `;
+  // ... (El resto de la función renderQuestion y las demás funciones permanecen igual)
+  
   const opts = document.getElementById('opts');
   q.options.forEach((opt, idx) => {
     const el = document.createElement('div');
-    el.className = 'option' + (answers[q.id]===idx ? ' selected' : '');
+    el.className = 'option' + (answers[q.id] === idx ? ' selected' : '');
     el.textContent = opt;
-    el.onclick = () => { answers[q.id] = idx; renderQuestion(); };
+    el.onclick = () => { 
+        answers[q.id] = idx; 
+        renderQuestion(); // Renderiza de nuevo para actualizar el estado 'selected'
+    };
     opts.appendChild(el);
   });
 
-  document.getElementById('prevBtn').onclick = () => { if (current > 0) { current--; renderQuestion(); } };
-  document.getElementById('nextBtn').onclick = () => { if (current < questions.length-1) { current++; renderQuestion(); } };
-  document.getElementById('finishBtn').onclick = finishQuiz;
+  document.getElementById('backToSelector').onclick = renderSelector;
+  document.getElementById('prevBtn').onclick = () => { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); } };
+  
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentQuestionIndex === currentExercise.questions.length - 1) {
+    nextBtn.onclick = finishQuiz;
+  } else {
+    nextBtn.onclick = () => { currentQuestionIndex++; renderQuestion(); };
+  }
 }
+// ====================================================================
+// FIN DE LA FUNCIÓN CORREGIDA
+// ====================================================================
 
 function finishQuiz() {
   let correctCount = 0;
-  questions.forEach(q => {
+  currentExercise.questions.forEach(q => {
     if (answers[q.id] === q.answer) correctCount++;
   });
-  const quizArea = document.getElementById('quizArea');
-  quizArea.innerHTML = `
+  
+  const totalQuestions = currentExercise.questions.length;
+  const scorePercentage = Math.round((correctCount / totalQuestions) * 100);
+  
+  mainArea.innerHTML = `
     <div class="card">
-      <h2>Results</h2>
-      <p>Correct: ${correctCount} / ${questions.length}</p>
-      <p>Score: ${Math.round((correctCount/questions.length)*100)}%</p>
-      <button id="reviewBtn">Review Questions</button>
+      <h1>Results for: ${currentExercise.title}</h1>
+      <h2>Summary</h2>
+      <p>Correct: ${correctCount} / ${totalQuestions}</p>
+      <p style="font-size: 24px; font-weight: bold;">Score: ${scorePercentage}%</p>
+      <div style="margin-top: 20px;">
+        <button id="reviewBtn" class="btn-primary">Review Questions and Explanations</button>
+        <button id="restartBtn" class="back-button">Choose Another Exercise</button>
+      </div>
     </div>
   `;
   document.getElementById('reviewBtn').onclick = showReview;
+  document.getElementById('restartBtn').onclick = renderSelector;
 }
 
 function showReview() {
-  const quizArea = document.getElementById('quizArea');
-  quizArea.innerHTML = '<h2>Revisión</h2>';
-  questions.forEach((q, i) => {
+  mainArea.innerHTML = `
+    <div class="card" style="min-width: 90%; max-width: 90%;">
+      <h1>Review: ${currentExercise.title}</h1>
+      <button id="backToSelectorTop" class="back-button" style="margin-bottom: 20px;">Back to Selector</button>
+      <div id="reviewContainer"></div>
+    </div>
+  `;
+  document.getElementById('backToSelectorTop').onclick = renderSelector;
+  
+  const reviewContainer = document.getElementById('reviewContainer');
+  currentExercise.questions.forEach((q, i) => {
     const div = document.createElement('div');
     div.className = 'card';
     const sel = answers[q.id];
+    const isCorrect = sel === q.answer;
+    const correctOption = q.options[q.answer];
+    const userOption = sel !== undefined ? q.options[sel] : '<em>Not answered</em>';
+    
+   // div.style.background = isCorrect ? 'rgba(76, 175, 80, 0.15)' : 'rgba(255, 0, 0, 0.1)';
+
     div.innerHTML = `
-      <p><strong>Question ${i+1}:</strong> ${q.text}</p>
-      <p>Your Answer: ${sel!==undefined ? q.options[sel] : '<em>Not answered</em>'}</p>
-      <p>Correct: ${q.options[q.answer]}</p>
-      <p>${q.explanation}</p>
+      <h3 style="color: ${isCorrect ? '#00ff22' : '#ffffff'};">Question ${i+1}: ${isCorrect ? 'Correct!' : 'Incorrect / Not Answered'}</h3>
+      <p><strong>Question:</strong> ${q.text.replace(`(1) ____`, `(${i + 1}) ____`)}</p>
+      <p><strong>Your Answer:</strong> <span style="font-weight: bold; color: ${isCorrect ? '#00ff22' : '#ffffff'};">${userOption}</span></p>
+      <p><strong>Correct Answer:</strong> <span style="font-weight: bold; color: #00ff22;">${correctOption}</span></p>
+      <p style="border-top: 1px dashed #fff; padding-top: 10px; margin-top: 10px;"><strong>Explanation:</strong> ${q.explanation}</p>
     `;
-    quizArea.appendChild(div);
+    reviewContainer.appendChild(div);
   });
 }
 </script>

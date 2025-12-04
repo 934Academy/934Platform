@@ -1,0 +1,96 @@
+/*
+ * Archivo: style_part2.css
+ * Ubicación: /css/style_part2.css
+ * Adaptación de estilos para el examen Open Cloze (Parte 2).
+ */
+body { 
+  font-family: Arial, sans-serif; 
+  display: flex;
+  flex-direction: column; 
+  align-items: center; 
+  min-height: 100vh; 
+  
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%); /* Color Borgoña */
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+}
+.card { 
+  background:rgba(255,255,255,0.08); 
+  padding:48px 40px; 
+  border-radius:16px; 
+  box-shadow:0 0 15px rgba(0,0,0,0.3); 
+  text-align:center;
+  color: #fff;
+  min-width: 340px;
+  max-width: 700px;
+  margin-bottom: 24px;
+}
+input { 
+  display:block; 
+  margin:20px auto; 
+  padding:12px; 
+  width:80%; 
+  border-radius:6px; 
+  border:2px solid #fff; 
+  background:rgba(255,255,255,0.18); 
+  color:#fff;
+  font-size:18px;
+  outline:none;
+  text-align: center; /* Centrar el texto en el input */
+  text-transform: lowercase; /* Sugerencia visual: Open Cloze no requiere mayúsculas */
+}
+input::placeholder { color:#ffeaea; opacity:0.8; }
+button { 
+  padding:10px 18px; 
+  background:#fff; 
+  color:#d32f2f; /* Rojo oscuro */
+  border:none; 
+  border-radius:8px; 
+  cursor:pointer; 
+  font-weight:bold;
+  font-size:16px;
+  margin:10px 5px;
+  transition: background 0.2s, color 0.2s;
+}
+button:hover {
+  background: #b71c1c; 
+  color: #fff;
+  border: 1px solid #fff;
+}
+h1, h2, h3 { color: #fff; }
+hr { border-color: rgba(255, 255, 255, 0.3); }
+
+/* Estilo de botones */
+.btn-primary {
+    background: #FFB300; /* Naranja para acción principal */
+    color: #333;
+}
+.btn-primary:hover {
+    background: #FF8F00;
+    color: #fff;
+}
+.back-button {
+    background: #fff;
+    color: #d32f2f;
+}
+.back-button:hover {
+    background: #b71c1c;
+    color: #fff;
+    border: 1px solid #fff;
+}
+button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #ccc;
+    color: #666;
+    border: none;
+}
+
+/* Revisión de resultados */
+.review-item {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: left;
+}

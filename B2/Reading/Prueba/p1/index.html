@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cambridge B2 First - Reading Part 1 Selector</title>
+
+<link rel="stylesheet" href="css/style.css"> 
+
+</head>
+<body>
+
+<div id="mainArea">
+  </div>
+
+<script>
+// ====================================================================
+// 1. DATA (AMBOS EJERCICIOS)
+// ====================================================================
+
+const EXERCISE_A = {
+  "title": "A holiday to remember (Camping Trip)",
+  "text_preview": "When my parents suggested going on a camping trip, I wasn’t very (1) ____ on the idea. But when we arrived at the campsite, I quickly (2) ____ my mind...",
+  "reading_text": "<h2>A holiday to remember</h2><p>When my parents suggested going on a camping trip, I wasn’t very (1) ____ on the idea. I imagined spending a week in the middle of nowhere, without internet or hot showers. But when we arrived at the campsite, I quickly (2) ____ my mind. The place was beautiful: tall trees, a clear river, and a small shop that sold everything we could possibly (3) ____. On the first evening, we sat around a fire, cooking sausages and telling stories. I realised it was actually quite (4) ____ to be away from technology for a while. The next day, we decided to explore the nearby forest. It was amazing to see so many different birds and (5) ____ insects in their natural habitat. We also went swimming in the river, which was surprisingly (6) ____ despite the early morning chill. During the evenings, we played board games and sang songs together, which made the experience even more (7) ____. On the last day, I felt sad to leave because the trip had been unexpectedly (8) ____ and had created memories we would always treasure.</p>",
+  "questions": [
+    { "id": "r1_q1", "text": "When my parents suggested going on a camping trip, I wasn’t very (1) ____ on the idea.", "options": ["excited", "keen", "happy", "worried"], "answer": 1, "explanation": "'Keen on' means interested or enthusiastic. The text says he wasn’t very interested at first." },
+    { "id": "r1_q2", "text": "But when we arrived at the campsite, I quickly (2) ____ my mind.", "options": ["changed", "made", "switched", "altered"], "answer": 0, "explanation": "'Changed my mind' is the common idiomatic expression." },
+    { "id": "r1_q3", "text": "…a small shop that sold everything we could possibly (3) ____.", "options": ["wish", "need", "want", "desire"], "answer": 1, "explanation": "'Need' is the most natural word in this context." },
+    { "id": "r1_q4", "text": "I realised it was actually quite (4) ____ to be away from technology for a while.", "options": ["refreshing", "boring", "surprising", "challenging"], "answer": 0, "explanation": "'Refreshing' fits the context of enjoying time away from technology." },
+    { "id": "r1_q5", "text": "It was amazing to see so many different birds and (5) ____ insects in their natural habitat.", "options": ["interesting", "colourful", "rare", "tiny"], "answer": 2, "explanation": "The text highlights the variety and rarity of the insects, so 'rare' is correct." },
+    { "id": "r1_q6", "text": "We also went swimming in the river, which was surprisingly (6) ____ despite the early morning chill.", "options": ["warm", "cold", "refreshing", "comfortable"], "answer": 2, "explanation": "'Refreshing' is correct because it conveys a pleasantly cold feeling." },
+    { "id": "r1_q7", "text": "During the evenings, we played board games and sang songs together, which made the experience even more (7) ____.", "options": ["enjoyable", "exciting", "boring", "difficult"], "answer": 0, "explanation": "'Enjoyable' fits the positive feeling described in the text." },
+    { "id": "r1_q8", "text": "On the last day, I felt sad to leave because the trip had been unexpectedly (8) ____ and had created memories we would always treasure.", "options": ["fun", "challenging", "stressful", "relaxing"], "answer": 0, "explanation": "'Fun' is correct; the trip was enjoyable and memorable." }
+  ]
+};
+
+const EXERCISE_B = {
+  "title": "The Appeal of Travel",
+  "text_preview": "Travel has long (0) ____ a special place in human society. For many, the urge to (1) ____ away from home is an essential part of life...",
+  "reading_text": "<h2>The Appeal of Travel</h2><p>Travel has long **(0) took** a special place in human society. For many, the urge to **(1)** ____ away from home is an essential part of life. Whether for business or **(2)** ____, travel offers unique experiences that are difficult to **(3)** ____ in one's immediate environment. One of the greatest **(4)** ____ of travel is the opportunity to learn about different cultures. By **(5)** ____ yourself in a new place, you gain a deeper **(6)** ____ of how others live. Furthermore, the challenges often **(7)** ____ during a trip can lead to significant personal growth. It is this combination of discovery, education, and self-improvement that makes travel so **(8)** ____ to people all over the world.</p>",
+  "questions": [
+    { "id": "r2_q1", "text": "For many, the urge to (1) ____ away from home is an essential part of life.", "options": ["move", "leave", "go", "wander"], "answer": 2, "explanation": "'Go away' is the most natural phrasal verb here (ir, viajar fuera)."},
+    { "id": "r2_q2", "text": "Whether for business or (2) ____, travel offers unique experiences...", "options": ["amusement", "pleasure", "relaxation", "leisure"], "answer": 3, "explanation": "The word 'leisure' (ocio) fits the structure 'for business or leisure'."},
+    { "id": "r2_q3", "text": "unique experiences that are difficult to (3) ____ in one's immediate environment.", "options": ["find", "achieve", "gain", "obtain"], "answer": 0, "explanation": "The context refers to the difficulty of 'finding' these experiences locally."},
+    { "id": "r2_q4", "text": "One of the greatest (4) ____ of travel is the opportunity to learn about different cultures.", "options": ["points", "advantages", "qualities", "reasons"], "answer": 1, "explanation": "'Advantages' is the best fit, meaning 'beneficios' o 'puntos fuertes'."},
+    { "id": "r2_q5", "text": "By (5) ____ yourself in a new place, you gain a deeper understanding of how others live.", "options": ["surrounding", "setting", "installing", "immersing"], "answer": 3, "explanation": "'Immersing yourself' is the correct verb (sumergirse) for culture."},
+    { "id": "r2_q6", "text": "you gain a deeper (6) ____ of how others live.", "options": ["comprehension", "awareness", "understanding", "perception"], "answer": 2, "explanation": "While others fit, 'deeper understanding' is the most common collocation in this context."},
+    { "id": "r2_q7", "text": "Furthermore, the challenges often (7) ____ during a trip can lead to significant personal growth.", "options": ["faced", "dealt", "met", "handled"], "answer": 0, "explanation": "'Faced' (enfrentados) es el correct verb to collocate with 'challenges'."},
+    { "id": "r2_q8", "text": "It is this combination... that makes travel so (8) ____ to people all over the world.", "options": ["attractive", "fetching", "engaging", "tempting"], "answer": 0, "explanation": "'Attractive' (atractivo) is the best choice to describe por qué la gente lo desea."}
+  ]
+};
+
+const ALL_EXERCISES = [EXERCISE_A, EXERCISE_B];
+
+
+// ====================================================================
+// 2. LOGIC (CÓDIGO UNIFICADO)
+// ====================================================================
+
+let currentExercise = null;
+let currentQuestionIndex = 0;
+let answers = {};
+const mainArea = document.getElementById('mainArea');
+
+document.addEventListener('DOMContentLoaded', renderSelector);
+
+function renderSelector() {
+  mainArea.innerHTML = `
+    <div class="card">
+      <h1>Cambridge B2 First (FCE)</h1>
+      <h2>Reading and Use of English - Part 1 Selector</h2>
+      <p>Choose the Multiple-Choice Cloze exercise you want to practice.</p>
+      <div class="exercise-selector">
+        ${ALL_EXERCISES.map((ex, index) => `
+          <div class="exercise-card" onclick="startQuiz(${index})">
+            <h3>${ex.title}</h3>
+            <p>Type: Multiple Choice Cloze (8 questions)</p>
+            <p><em>Preview: ${ex.text_preview.substring(0, 100)}...</em></p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function startQuiz(index) {
+  currentExercise = ALL_EXERCISES[index];
+  currentQuestionIndex = 0;
+  answers = {};
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentExercise.questions[currentQuestionIndex];
+  
+  // Reconstruir el texto completo con la pregunta actual destacada
+  const textHtml = currentExercise.reading_text.replace(
+      `(${currentQuestionIndex + 1}) ____`, 
+      `<span style="color: #FFB300; font-weight: bold; border-bottom: 2px dashed #FFB300;">(${currentQuestionIndex + 1}) ____</span>`
+  );
+  
+  mainArea.innerHTML = `
+    <div class="card">
+      <h1>${currentExercise.title}</h1>
+      <h2>Question ${currentQuestionIndex + 1} / ${currentExercise.questions.length}</h2>
+      
+      <div class="reading-context" style="text-align: left; margin-bottom: 20px; padding: 15px; border: 1px solid rgba(255,255,255,0.3); border-radius: 8px;">
+        ${textHtml}
+      </div>
+
+      <p style="font-weight: bold; color: #fff;">${q.text.replace(`(1) ____`, `(${currentQuestionIndex + 1}) ____`)}</p>
+      
+      <div id="opts"></div>
+      <div style="margin-top:20px">
+        <button id="backToSelector" class="back-button">Back to Selector</button>
+        <button id="prevBtn" ${currentQuestionIndex === 0 ? 'disabled' : ''}>Previous</button>
+        <button id="nextBtn" class="btn-primary">${currentQuestionIndex === currentExercise.questions.length - 1 ? 'Finish' : 'Next'}</button>
+      </div>
+    </div>
+  `;
+  
+  const opts = document.getElementById('opts');
+  q.options.forEach((opt, idx) => {
+    const el = document.createElement('div');
+    el.className = 'option' + (answers[q.id] === idx ? ' selected' : '');
+    el.textContent = opt;
+    el.onclick = () => { 
+        answers[q.id] = idx; 
+        renderQuestion(); // Renderiza de nuevo para actualizar el estado 'selected'
+    };
+    opts.appendChild(el);
+  });
+
+  document.getElementById('backToSelector').onclick = renderSelector;
+  document.getElementById('prevBtn').onclick = () => { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); } };
+  
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentQuestionIndex === currentExercise.questions.length - 1) {
+    nextBtn.onclick = finishQuiz;
+  } else {
+    nextBtn.onclick = () => { currentQuestionIndex++; renderQuestion(); };
+  }
+}
+
+function finishQuiz() {
+  let correctCount = 0;
+  currentExercise.questions.forEach(q => {
+    if (answers[q.id] === q.answer) correctCount++;
+  });
+  
+  const totalQuestions = currentExercise.questions.length;
+  const scorePercentage = Math.round((correctCount / totalQuestions) * 100);
+  
+  mainArea.innerHTML = `
+    <div class="card">
+      <h1>Results for: ${currentExercise.title}</h1>
+      <h2>Summary</h2>
+      <p>Correct: ${correctCount} / ${totalQuestions}</p>
+      <p style="font-size: 24px; font-weight: bold;">Score: ${scorePercentage}%</p>
+      <div style="margin-top: 20px;">
+        <button id="reviewBtn" class="btn-primary">Review Questions and Explanations</button>
+        <button id="restartBtn" class="back-button">Choose Another Exercise</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('reviewBtn').onclick = showReview;
+  document.getElementById('restartBtn').onclick = renderSelector;
+}
+
+function showReview() {
+  mainArea.innerHTML = `
+    <div class="card" style="min-width: 90%; max-width: 90%;">
+      <h1>Review: ${currentExercise.title}</h1>
+      <button id="backToSelectorTop" class="back-button" style="margin-bottom: 20px;">Back to Selector</button>
+      <div id="reviewContainer"></div>
+    </div>
+  `;
+  document.getElementById('backToSelectorTop').onclick = renderSelector;
+  
+  const reviewContainer = document.getElementById('reviewContainer');
+  currentExercise.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    const sel = answers[q.id];
+    const isCorrect = sel === q.answer;
+    const correctOption = q.options[q.answer];
+    const userOption = sel !== undefined ? q.options[sel] : '<em>Not answered</em>';
+    
+    div.style.background = isCorrect ? 'rgba(0, 255, 0, 0.1)' : 'rgba(255, 0, 0, 0.1)';
+
+    div.innerHTML = `
+      <h3 style="color: ${isCorrect ? '#A5D6A7' : '#FFCDD2'};">Question ${i+1}: ${isCorrect ? 'Correct!' : 'Incorrect / Not Answered'}</h3>
+      <p><strong>Question:</strong> ${q.text.replace(`(1) ____`, `(${i + 1}) ____`)}</p>
+      <p><strong>Your Answer:</strong> <span style="font-weight: bold; color: ${isCorrect ? '#A5D6A7' : '#FFCDD2'};">${userOption}</span></p>
+      <p><strong>Correct Answer:</strong> <span style="font-weight: bold; color: #A5D6A7;">${correctOption}</span></p>
+      <p style="border-top: 1px dashed #fff; padding-top: 10px; margin-top: 10px;"><strong>Explanation:</strong> ${q.explanation}</p>
+    `;
+    reviewContainer.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>

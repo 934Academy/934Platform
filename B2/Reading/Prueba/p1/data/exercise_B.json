@@ -1,0 +1,14 @@
+{
+"title": "The Appeal of Travel",
+  "text_preview": "Travel has long (0) ____ a special place in human society. For many, the urge to (1) ____ away from home is an essential part of life...",
+  "questions": [
+    { "id": "r2_q1", "text": "For many, the urge to (1) ____ away from home is an essential part of life.", "options": ["move", "leave", "go", "wander"], "answer": 2, "explanation": "'Go away' is the most natural phrasal verb here (ir, viajar fuera)."},
+    { "id": "r2_q2", "text": "Whether for business or (2) ____, travel offers unique experiences...", "options": ["amusement", "pleasure", "relaxation", "leisure"], "answer": 3, "explanation": "The word 'leisure' (ocio) fits the structure 'for business or leisure'."},
+    { "id": "r2_q3", "text": "unique experiences that are difficult to (3) ____ in one's immediate environment.", "options": ["find", "achieve", "gain", "obtain"], "answer": 0, "explanation": "The context refers to the difficulty of 'finding' these experiences locally."},
+    { "id": "r2_q4", "text": "One of the greatest (4) ____ of travel is the opportunity to learn about different cultures.", "options": ["points", "advantages", "qualities", "reasons"], "answer": 1, "explanation": "'Advantages' is the best fit, meaning 'beneficios' o 'puntos fuertes'."},
+    { "id": "r2_q5", "text": "By (5) ____ yourself in a new place, you gain a deeper understanding of how others live.", "options": ["surrounding", "setting", "installing", "immersing"], "answer": 3, "explanation": "'Immersing yourself' is the correct verb (sumergirse) for culture."},
+    { "id": "r2_q6", "text": "you gain a deeper (6) ____ of how others live.", "options": ["comprehension", "awareness", "understanding", "perception"], "answer": 2, "explanation": "While others fit, 'deeper understanding' is the most common collocation in this context."},
+    { "id": "r2_q7", "text": "Furthermore, the challenges often (7) ____ during a trip can lead to significant personal growth.", "options": ["faced", "dealt", "met", "handled"], "answer": 0, "explanation": "'Faced' (enfrentados) is the correct verb to collocate with 'challenges'."},
+    { "id": "r2_q8", "text": "It is this combination... that makes travel so (8) ____ to people all over the world.", "options": ["attractive", "fetching", "engaging", "tempting"], "answer": 0, "explanation": "'Attractive' (atractivo) is the best choice to describe por qué la gente lo desea."}
+  ]
+}
